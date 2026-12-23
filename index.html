@@ -2,56 +2,148 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E2268" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <title>ROBINA STORE ONLINE — Précommandes Chine - Togo</title>
-  <script>
-    const gBase = "https://www." + "gstatic" + ".com/firebasejs/10.12.2/";
-    document.write('<script src="' + gBase + 'firebase-app-compat.js"><\/script>');
-    document.write('<script src="' + gBase + 'firebase-firestore-compat.js"><\/script>');
-  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: #f3f5f9; color: #1f2937; }
-    header { background: #0E2268; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-wrap { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .logo-badge { background: #E6007E; color: #fff; font-weight: 900; padding: 6px 12px; border-radius: 8px; font-size: 18px; }
-    .btn { border: none; border-radius: 25px; padding: 9px 18px; font-weight: 700; cursor: pointer; font-size: 13px; transition: 0.2s; }
-    .btn-pink { background: #E6007E; color: #fff; }
-    .btn-blue { background: #0E2268; color: #fff; }
-    .btn-green { background: #16a34a; color: #fff; text-decoration: none; display: inline-block; text-align: center; }
-    .container { max-width: 1100px; margin: auto; padding: 20px; }
-    .banner { border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(14,34,104,0.15); margin-bottom: 24px; background: linear-gradient(135deg, #0E2268 0%, #1d3fa8 60%, #E6007E 100%); color: #fff; text-align: center; }
-    .banner img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
-    .banner-text { padding: 35px 20px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-btn { background: #fff; border: 1px solid #d1d5db; padding: 7px 15px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600; }
-    .cat-btn.active { background: #0E2268; color: #fff; border-color: #0E2268; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; margin-top: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e5e7eb; }
-    .card img, .card video { width: 100%; height: 210px; object-fit: cover; background: #000; display: block; }
-    .card-body { padding: 14px; }
-    .tag { background: #fce7f3; color: #E6007E; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
-    .tax-info { font-size: 12px; color: #4b5563; margin-top: 6px; background: #f3f4f6; padding: 5px 8px; border-radius: 6px; }
-    .card-foot { padding: 12px 14px; border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; }
-    .price { color: #0E2268; font-weight: 800; font-size: 16px; }
+    :root { --bleu:#0E2268; --rose:#E6007E; --vert:#16a34a; --fond:#f5f6fb; --trait:#e4e7f2; --gris:#5b6278; --ombre:0 1px 2px rgba(14,34,104,.06), 0 8px 24px -12px rgba(14,34,104,.18); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; }
+    body { background: var(--fond); color: #1c2237; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
     .hidden { display: none !important; }
-    .box { background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; margin-bottom: 20px; }
-    .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
-    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 768px) { .admin-grid, .two-cols { grid-template-columns: 1fr; } }
+    h2, h3 { letter-spacing: -.02em; line-height: 1.25; }
+
+    header { background: var(--bleu); color: #fff; position: sticky; top: 0; z-index: 40; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px; border-bottom: 3px solid var(--rose); box-shadow: 0 6px 20px -8px rgba(14,34,104,.55); }
+    .nav-wrap { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-badge { background: var(--rose); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 21px; flex: none; }
+    .logo-name { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+    .logo-sub { font-size: 11px; color: #c7d2fe; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .wa-pill { font-size: 12px; color: #fff; text-decoration: none; background: rgba(255,255,255,.12); padding: 8px 12px; border-radius: 30px; }
+    #cart-count { display: inline-block; min-width: 20px; padding: 0 5px; border-radius: 10px; background: #fff; color: var(--rose); line-height: 20px; text-align: center; }
+
+    .btn { border: none; border-radius: 30px; min-height: 42px; padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 13px; transition: filter .2s, transform .1s; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .btn-pink { background: var(--rose); color: #fff; }
+    .btn-blue { background: var(--bleu); color: #fff; }
+    .btn-green { background: var(--vert); color: #fff; text-decoration: none; display: inline-block; text-align: center; }
+
+    .container { max-width: 1100px; margin: auto; padding: 20px 16px; }
+    .banner { border-radius: 20px; overflow: hidden; margin-bottom: 20px; background: linear-gradient(135deg, #0E2268 0%, #1d3fa8 62%, #E6007E 100%); color: #fff; text-align: center; box-shadow: 0 18px 36px -18px rgba(14,34,104,.5); }
+    .banner img { width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; }
+    .banner-text { padding: 44px 22px; }
+    .banner-text h2 { font-size: clamp(26px, 7vw, 40px); font-weight: 800; margin-bottom: 10px; }
+    .banner-text p { font-size: 15px; max-width: 520px; margin: auto; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn { background: #fff; color: var(--bleu); border: 1px solid var(--trait); min-height: 40px; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .cat-btn.active { background: var(--bleu); color: #fff; border-color: var(--bleu); }
+    .search { width: 260px; }
+    .search input { margin: 0; border-radius: 30px; padding-left: 18px; }
+
+    input, select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #d3d8e8; border-radius: 12px; font-size: 16px; margin-top: 4px; background: #fff; color: inherit; }
+    input:focus, select:focus { outline: none; border-color: var(--bleu); box-shadow: 0 0 0 3px rgba(14,34,104,.15); }
+    input[type=file] { border-style: dashed; font-size: 13px; }
+    input[type=file]::file-selector-button { border: none; border-radius: 8px; background: #fce7f3; color: #b80065; font-weight: 700; padding: 6px 10px; margin-right: 10px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .grid > p { grid-column: 1 / -1; text-align: center; padding: 40px 0; }
+    .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: var(--ombre); display: flex; flex-direction: column; justify-content: space-between; }
+    .card img, .card video { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #eef0f7; }
+    .card video { object-fit: contain; background: #0a1540; }
+    .card-body { padding: 12px; }
+    .card h4 { font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+    .tag { display: inline-block; background: #fce7f3; color: #b80065; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+    .tax-info { font-size: 12px; color: var(--gris); margin-top: 8px; background: #eef1fb; padding: 7px 9px; border-radius: 10px; }
+    .tax-info strong { display: inline-block; color: var(--bleu); }
+    .card-foot { padding: 0 12px 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+    .price { color: var(--rose); font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+
+    .box { background: #fff; padding: 18px; border-radius: 18px; box-shadow: var(--ombre); margin-bottom: 20px; min-width: 0; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+    .admin-head > div, .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-tabs { margin-bottom: 20px; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
+    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    #admin-art-list > div { gap: 12px; padding: 12px 0 !important; overflow-wrap: anywhere; }
+    #admin-art-list button { flex: none; min-height: 40px; padding: 8px 12px; border-radius: 10px; background: #fee2e2 !important; color: #b91c1c !important; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    th { background: #f9fafb; color: #0E2268; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; display: flex; justify-content: flex-end; }
-    .modal-panel { background: #fff; width: 100%; max-width: 430px; height: 100%; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; }
-    .client-card { border: 1px solid #e5e7eb; border-left: 5px solid #f97316; padding: 14px; border-radius: 10px; margin-bottom: 12px; background: #fff; }
-    .client-card.paid { border-left-color: #16a34a; background: #f0fdf4; }
-    .pay-choice { border: 2px solid #e5e7eb; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
-    .pay-choice input { width: auto; margin: 0; }
-    footer { background: #111827; color: #9ca3af; text-align: center; padding: 20px; margin-top: 40px; font-size: 13px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--trait); text-align: left; }
+    th { background: #eef1fb; color: var(--bleu); font-size: 13px; }
+    .client-card { border: 1px solid #fed7aa; border-left: 5px solid #f97316; padding: 14px; border-radius: 14px; margin-bottom: 12px; background: #fffaf5; overflow-wrap: anywhere; line-height: 1.6; }
+    .client-card.paid { border-color: #bbf7d0; border-left-color: var(--vert); background: #f0fdf4; }
+    .client-card > div:last-child { flex-wrap: wrap; gap: 8px; }
+    .client-card .btn { min-height: 42px; padding: 10px 16px !important; border-radius: 10px !important; }
+
+    .modal { position: fixed; inset: 0; background: rgba(8,16,54,.6); z-index: 50; display: flex; justify-content: flex-end; opacity: 1; transition: opacity .25s, display .3s allow-discrete; }
+    .modal-panel { background: #fff; width: 100%; max-width: 430px; height: 100%; padding: 18px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: space-between; transition: transform .3s cubic-bezier(.22,.8,.24,1); }
+    .modal.hidden { opacity: 0; }
+    .modal.hidden .modal-panel { transform: translateX(100%); }
+    @starting-style { .modal { opacity: 0; } .modal .modal-panel { transform: translateX(100%); } }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--trait); padding-bottom: 10px; margin-bottom: 14px; color: var(--bleu); }
+    .close-btn { width: 44px; height: 44px; border: none; border-radius: 50%; background: #eef1fb; color: var(--bleu); font-size: 24px; cursor: pointer; }
+    #cart-items > div { gap: 10px; border: 1px solid var(--trait); border-radius: 14px !important; }
+    #cart-items small { color: var(--gris); }
+    #cart-items button { width: 38px; height: 38px; border: 1px solid #d3d8e8; border-radius: 50%; background: #fff; color: var(--bleu); font-size: 18px; font-weight: 700; cursor: pointer; }
+    #checkout-box { border-top: 1px solid var(--trait); padding-top: 14px; }
+    .pay-title { font-size: 14px; font-weight: 800; color: var(--bleu); margin-bottom: 8px; }
+    .pay-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .pay-choice { border: 2px solid var(--trait); padding: 14px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s; }
+    .pay-choice input { width: 22px; height: 22px; min-height: 0; margin: 0; flex: none; accent-color: var(--vert); }
+    .pay-choice:has(input:checked) { border-color: var(--vert); background: #f0fdf4; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-weight: 800; margin-bottom: 14px; background: var(--bleu); color: #fff; padding: 14px; border-radius: 14px; }
+    #cart-total { background: #fff; color: var(--rose); padding: 4px 12px; border-radius: 20px; font-size: 18px; }
+    #btn-ord, #btn-pub { min-height: 50px; font-size: 14px; }
+    #ok-box::before { content: "✓"; display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 50%; background: var(--vert); color: #fff; font-size: 32px; font-weight: 800; }
+    #ok-box .btn { display: block; padding: 14px; }
+
+    footer { background: var(--bleu); color: #c7d2fe; text-align: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px)); margin-top: 40px; font-size: 13px; }
+    .admin-link { background: none; border: none; color: #c7d2fe; text-decoration: underline; cursor: pointer; margin-top: 6px; padding: 10px; }
+
+    @media (max-width: 768px) {
+      .admin-grid, .two-cols { grid-template-columns: 1fr; gap: 0; }
+      .cat-list { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin: 0 -16px; padding: 3px 16px; scrollbar-width: none; }
+      .search { width: 100%; order: -1; }
+      .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .admin-tabs .btn { border-radius: 14px; min-height: 54px; }
+      .admin-head > div { width: 100%; }
+      .admin-head .btn { flex: 1; }
+      #tab-ach table, #tab-ach tbody { display: block; }
+      #tab-ach thead { display: none; }
+      #tab-ach tr { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--trait); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+      #tab-ach td { border: none; padding: 8px 10px; overflow-wrap: anywhere; }
+      #tab-ach td:nth-child(1) { grid-column: 1 / -1; order: 1; font-size: 12px; color: var(--gris); padding-top: 0; }
+      #tab-ach td:nth-child(2) { grid-column: 1 / -1; font-size: 16px; }
+      #tab-ach td:nth-child(n+3) { order: 2; text-align: center; font-size: 22px; font-weight: 800; background: #f5f6fb; }
+      #tab-ach td:nth-child(n+3)::before { display: block; font-size: 11px; font-weight: 600; }
+      #tab-ach td:nth-child(3)::before { content: "Commandés"; }
+      #tab-ach td:nth-child(4)::before { content: "À acheter"; }
+      #tab-ach td:nth-child(5)::before { content: "Non payés"; }
+      #tab-ach td[colspan] { grid-column: 1 / -1; font-size: 14px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 14px 12px; }
+      .cat-list { width: calc(100% + 24px); margin: 0 -12px; padding: 3px 12px; }
+      .nav-actions { display: contents; }
+      .wa-pill { order: 3; width: 100%; text-align: center; padding: 4px; }
+      .banner { border-radius: 14px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { border-radius: 14px; }
+      .card-body { padding: 10px; }
+      .card h4 { font-size: 13px; }
+      .card-foot { padding: 0 10px 10px; }
+      .price { font-size: 17px; width: 100%; }
+      .card-foot .btn { width: 100%; padding: 10px 6px; }
+    }
+    @media (max-width: 339px) { .grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -60,12 +152,12 @@
       <div class="logo" onclick="showClient()">
         <span class="logo-badge">R</span>
         <div>
-          <div style="font-weight:800; font-size:17px;">ROBINA STORE ONLINE</div>
-          <div style="font-size:11px; color:#bfdbfe;">Précommandes Chine ➔ Togo</div>
+          <div class="logo-name">ROBINA STORE ONLINE</div>
+          <div class="logo-sub">Précommandes Chine ➔ Togo</div>
         </div>
       </div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <span style="font-size:12px; background:rgba(255,255,255,0.12); padding:6px 12px; border-radius:20px;">WhatsApp: +228 91 97 11 78</span>
+      <div class="nav-actions">
+        <a class="wa-pill" href="https://wa.me/22891971178" target="_blank" rel="noopener">WhatsApp: +228 91 97 11 78</a>
         <button class="btn btn-pink" onclick="openCart()">Panier (<span id="cart-count">0</span>)</button>
       </div>
     </div>
@@ -74,8 +166,8 @@
     <div class="banner">
      <img src="https://res.cloudinary.com/zk4j0xrk/image/upload/v1798009675/affiche.jpg.png" alt="ROBINA STORE" onerror="this.style.display='none'; document.getElementById('fb-ban').classList.remove('hidden');" />
       <div id="fb-ban" class="banner-text hidden">
-        <h2 style="font-size:28px; margin-bottom:8px;">ROBINA STORE ONLINE</h2>
-        <p style="font-size:14px; opacity:0.9;">Commandez vos articles en Chine, choisissez votre option de paiement Mobile Money et recevez votre colis au Togo.</p>
+        <h2>ROBINA STORE ONLINE</h2>
+        <p>Commandez vos articles en Chine, choisissez votre option de paiement Mobile Money et recevez votre colis au Togo.</p>
       </div>
     </div>
     <div class="filters">
@@ -87,20 +179,20 @@
         <button class="cat-btn" onclick="setCat('Beauté', this)">Beauté</button>
         <button class="cat-btn" onclick="setCat('Accessoires', this)">Accessoires</button>
       </div>
-      <div style="width:240px;"><input type="text" id="search-box" oninput="renderShop()" placeholder="Rechercher un article..." style="margin:0; border-radius:20px;" /></div>
+      <div class="search"><input type="text" id="search-box" oninput="renderShop()" placeholder="Rechercher un article..." /></div>
     </div>
     <div id="status-msg" style="text-align:center; padding:30px; color:#6b7280;">Chargement du catalogue...</div>
     <div id="shop-grid" class="grid"></div>
   </main>
   <section id="admin-view" class="container hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+    <div class="admin-head">
       <h2 style="color:#0E2268;">Espace Administrateur — ROBINA</h2>
-      <div style="display:flex; gap:8px;">
+      <div>
         <button class="btn" style="background:#fee2e2; color:#b91c1c;" onclick="newWave()">Nouvelle vague (Archiver)</button>
         <button class="btn" style="background:#e5e7eb;" onclick="showClient()">← Retour Boutique</button>
       </div>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+    <div class="admin-tabs">
       <button class="btn btn-blue" id="t-pub" onclick="setTab('pub')">1. Publier (Photo / Vidéo)</button>
       <button class="btn" style="background:#fff; border:1px solid #ccc;" id="t-pay" onclick="setTab('pay')">2. Listes Payés / Non Payés</button>
       <button class="btn" style="background:#fff; border:1px solid #ccc;" id="t-ach" onclick="setTab('ach')">3. Achats Chine (Par Article)</button>
@@ -150,17 +242,17 @@
   <div id="cart-modal" class="modal hidden">
     <div class="modal-panel">
       <div>
-        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:15px;"><h3 style="color:#0E2268;">Mon Panier</h3><button onclick="closeCart()" style="background:none; border:none; font-size:22px; cursor:pointer;">&times;</button></div>
+        <div class="cart-head"><h3>Mon Panier</h3><button onclick="closeCart()" class="close-btn" aria-label="Fermer le panier">&times;</button></div>
         <div id="cart-items" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;"></div>
       </div>
-      <div id="checkout-box" class="hidden" style="border-top:1px solid #eee; padding-top:12px;">
-        <p style="font-size:12px; font-weight:700; color:#0E2268; margin-bottom:6px;">Choisissez votre option de paiement :</p>
-        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
-          <label class="pay-choice"><input type="radio" name="optPay" value="article" checked onchange="updateCart()" /> Payer uniquement l'article maintenant (<span id="tot-art-only">0</span> F)</label>
-          <label class="pay-choice"><input type="radio" name="optPay" value="tout" onchange="updateCart()" /> Payer l'article + les taxes maintenant (<span id="tot-all">0</span> F)</label>
+      <div id="checkout-box" class="hidden">
+        <p class="pay-title">Choisissez votre option de paiement :</p>
+        <div class="pay-list">
+          <label class="pay-choice"><input type="radio" name="optPay" value="article" checked onchange="updateCart()" /> <span>Payer uniquement l'article maintenant (<span id="tot-art-only">0</span> F)</span></label>
+          <label class="pay-choice"><input type="radio" name="optPay" value="tout" onchange="updateCart()" /> <span>Payer l'article + les taxes maintenant (<span id="tot-all">0</span> F)</span></label>
         </div>
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin-bottom:12px; background:#fce7f3; padding:10px; border-radius:8px;">
-          <span>Montant à transférer :</span><span id="cart-total" style="color:#E6007E;">0 FCFA</span>
+        <div class="total-row">
+          <span>Montant à transférer :</span><span id="cart-total">0 FCFA</span>
         </div>
         <form onsubmit="sendOrder(event)" style="display:flex; flex-direction:column; gap:8px;">
           <input type="text" id="c-nom" placeholder="Nom et Prénom complets *" required />
@@ -187,7 +279,7 @@
   </div>
   <footer>
     <p>© 2026 ROBINA STORE ONLINE — Chine - Togo</p>
-    <button onclick="openAdmin()" style="background:none; border:none; color:#9ca3af; text-decoration:underline; cursor:pointer; margin-top:8px;">Espace Admin</button>
+    <button onclick="openAdmin()" class="admin-link">Espace Admin</button>
   </footer>
   <script>
     const firebaseConfig = {
@@ -393,4 +485,3 @@
   </script>
 </body>
 </html>
-
